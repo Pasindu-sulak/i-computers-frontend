@@ -9,7 +9,7 @@ function App() {
 
   return (
     <>
-     <div className="w-full h-screen">
+     <div className="w-full h-screen bg-primary text-black">
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/admin/*" element={<Adminpage />} />
