@@ -1,20 +1,45 @@
-export default function () {
-    return (
-        <div className="w-150 h-150 border-4">
+import { useState } from "react";
 
-        <div className="w-120 h-120 bg-amber-300 flex flex-row  justify-evenly items-center relative">
+export default function Testpage() {
+  const [count, setCount] = useState(0)
+  const [isVisible, setIsVisible] = useState(true)
 
-          <div className="bg-blue-400 w-20 h-20"></div>
+  return (
+    
+    <div className="w-full h-full bg-amber-200 flex justify-center items-center relative">  
+      <button 
+        onClick={
+          () => {setIsVisible(!isVisible)}
+        }
+      className="w-[50px] h-[50px] bg-red-500 text-white absolute top-5 right-5">{isVisible ? 'X' : 'O'}</button>  
 
-          <div className="bg-emerald-400 w-20 h-20"></div>
 
-          <div className="bg-fuchsia-600 w-20 h-20 absolute top-5 right-5"></div>
+      {isVisible && <div className="w-[500px] h-[500px] bg-white flex justify-center items-center flex-col">
 
-          <div className="bg-orange-400 w-20 h-20"></div>
+          <h1 className="text-[100px]">{count}</h1>
 
-          <div className="bg-red-500 w-20 h-20"></div>
-          
-        </div>
-      </div>
+          <div className="w-full h-[100px]  flex justify-around items-center gap-2 ">
+            <button              
+              onClick={
+                ()=>{
+                  setCount(count + 1)
+                }
+              }
+              className="bg-green-500 text-white w-[200px] h-[90px]">Increment</button>
+
+            <button 
+              onClick={
+                ()=>{
+                  setCount(count - 1)
+                }
+              }              
+              className="bg-red-500 text-white w-[200px] h-[90px]">Decrement</button>
+
+          </div>
+
+      </div> }         
+      
+    </div>
+
     )
 }
